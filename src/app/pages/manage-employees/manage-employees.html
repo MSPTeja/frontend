@@ -1,7 +1,10 @@
-<div class="page">
+<!-- <div class="container">
   <h2>Manage Employees</h2>
 
-  <table class="leave-table">
+  <p *ngIf="loading">Loading employees...</p>
+  <p *ngIf="!loading && errorMessage">{{ errorMessage }}</p>
+
+  <table class="employee-table" *ngIf="!loading && !errorMessage">
     <thead>
       <tr>
         <th>ID</th>
@@ -12,11 +15,43 @@
     </thead>
 
     <tbody>
-      <tr *ngFor="let employee of employees">
-        <td>{{ employee.id }}</td>
-        <td>{{ employee.username }}</td>
-        <td>{{ employee.email }}</td>
-        <td>{{ employee.role }}</td>
+      <tr *ngFor="let emp of employees">
+        <td>{{ emp.id }}</td>
+        <td>{{ emp.username }}</td>
+        <td>{{ emp.email }}</td>
+        <td>{{ emp.role }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div> -->
+
+<div class="container">
+  <h2 class="title">Manage Employees</h2>
+
+  <table class="employee-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Role</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let emp of employees">
+        <td>{{ emp.id }}</td>
+        <td>{{ emp.username }}</td>
+        <td>{{ emp.email }}</td>
+        <td>
+          <span class="role-badge"
+            [ngClass]="{
+              'admin': emp.role === 'ADMIN',
+              'employee': emp.role === 'EMPLOYEE'
+            }">
+            {{ emp.role }}
+          </span>
+        </td>
       </tr>
     </tbody>
   </table>

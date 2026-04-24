@@ -109,15 +109,27 @@ export class LeaveService {
     return this.http.get<LeaveResponse[]>(`${this.baseUrl}/leaves/my/${employeeId}`);
   }
 
-  getAllLeaves(): Observable<LeaveResponse[]> {
-    return this.http.get<LeaveResponse[]>(`${this.baseUrl}/admin/leaves`);
-  }
+  // getAllLeaves(): Observable<LeaveResponse[]> {
+  //   return this.http.get<LeaveResponse[]>(`${this.baseUrl}/admin/leaves`);
+  // }
 
-  approveLeave(id: number): Observable<any> {
-    return this.http.put(`${this.baseUrl}/admin/leaves/${id}/approve`, {});
-  }
+  // approveLeave(id: number): Observable<any> {
+  //   return this.http.put(`${this.baseUrl}/admin/leaves/${id}/approve`, {});
+  // }
 
-  rejectLeave(id: number): Observable<any> {
-    return this.http.put(`${this.baseUrl}/admin/leaves/${id}/reject`, {});
-  }
+  // rejectLeave(id: number): Observable<any> {
+  //   return this.http.put(`${this.baseUrl}/admin/leaves/${id}/reject`, {});
+  // }
+  ////
+  getAllLeaves() {
+  return this.http.get<any[]>('http://localhost:8080/api/admin/leaves');
+}
+
+approveLeave(id: number) {
+  return this.http.put(`http://localhost:8080/api/admin/leaves/${id}/approve`, {});
+}
+
+rejectLeave(id: number) {
+  return this.http.put(`http://localhost:8080/api/admin/leaves/${id}/reject`, {});
+}
 }

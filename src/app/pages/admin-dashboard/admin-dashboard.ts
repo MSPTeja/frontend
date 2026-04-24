@@ -28,40 +28,91 @@
 //     });
 //   }
 // }
+// import { Component, OnInit } from '@angular/core';
+// import { CommonModule } from '@angular/common';
+// import { RouterModule } from '@angular/router';
+// import { LeaveService } from '../../services/leave';
+
+// @Component({
+//   selector: 'app-admin-dashboard',
+//   standalone: true,
+//   imports: [CommonModule, RouterModule],
+//   templateUrl: './admin-dashboard.html',
+//   styleUrl: './admin-dashboard.css',
+// })
+// export class AdminDashboardComponent implements OnInit {
+//   totalLeaves = 0;
+//   pendingLeaves = 0;
+//   approvedLeaves = 0;
+//   rejectedLeaves = 0;
+
+//   constructor(private leaveService: LeaveService) {}
+
+//   ngOnInit(): void {
+//     this.loadDashboardData();
+//   }
+
+//   loadDashboardData(): void {
+//     this.leaveService.getAllLeaves().subscribe({
+//       next: (leaves) => {
+//         this.totalLeaves = leaves.length;
+//         this.pendingLeaves = leaves.filter(l => l.status === 'PENDING').length;
+//         this.approvedLeaves = leaves.filter(l => l.status === 'APPROVED').length;
+//         this.rejectedLeaves = leaves.filter(l => l.status === 'REJECTED').length;
+//       },
+//       error: (err) => {
+//         console.error('Admin dashboard data loading failed', err);
+//       }
+//     });
+//   }
+// }
+
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { LeaveService } from '../../services/leave';
+import { AdminDashboardSummary, UserService } from '../../services/user';
+
 
 @Component({
   selector: 'app-admin-dashboard',
   standalone: true,
   imports: [CommonModule, RouterModule],
   templateUrl: './admin-dashboard.html',
-  styleUrl: './admin-dashboard.css',
+  styleUrls: ['./admin-dashboard.css']
 })
 export class AdminDashboardComponent implements OnInit {
-  totalLeaves = 0;
-  pendingLeaves = 0;
-  approvedLeaves = 0;
-  rejectedLeaves = 0;
 
-  constructor(private leaveService: LeaveService) {}
+  summary: AdminDashboardSummary = {
+    totalEmployees: 0,
+    totalAdmins: 0,
+    pendingLeaves: 0,
+    approvedLeaves: 0,
+    rejectedLeaves: 0
+  };
+
+  loading = true;
+  errorMessage = '';
+
+  constructor(private userService: UserService) {}
 
   ngOnInit(): void {
-    this.loadDashboardData();
+    console.log('Admin dashboard loaded');
+  this.loadAdminDashboard();
   }
 
-  loadDashboardData(): void {
-    this.leaveService.getAllLeaves().subscribe({
-      next: (leaves) => {
-        this.totalLeaves = leaves.length;
-        this.pendingLeaves = leaves.filter(l => l.status === 'PENDING').length;
-        this.approvedLeaves = leaves.filter(l => l.status === 'APPROVED').length;
-        this.rejectedLeaves = leaves.filter(l => l.status === 'REJECTED').length;
-      },
-      error: (err) => {
-        console.error('Admin dashboard data loading failed', err);
+  loadAdminDashboard(): void {
+  console.log('Calling admin dashboard API...');
+
+  this.userService.getAdminDashboardSummary().subscribe({
+    next: (data) => {
+      console.log('API SUCCESS:', data);
+      this.summary = data;
+      this.loading = false;
+    },
+      error: (error) => {
+        console.error('Admin dashboard error:', error);
+        this.errorMessage = 'Failed to load admin dashboard.';
+        this.loading = false;
       }
     });
   }

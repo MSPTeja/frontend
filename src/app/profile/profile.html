@@ -1,42 +1,98 @@
+<!-- <div class="profile-page">
+
+  <h2>My Profile</h2>
+  <p>Employee information and work details</p>
+
+  <div *ngIf="loading">
+    Loading profile...
+  </div>
+
+  <div *ngIf="!loading && errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="!loading && user">
+
+    <div class="profile-card">
+      <h3>{{ user.username || 'User' }}</h3>
+      <p>HRMS User</p>
+    </div>
+
+    <div class="details-card">
+      <h3>Basic Details</h3>
+      <p><strong>User ID:</strong> {{ user.id }}</p>
+      <p><strong>Email:</strong> {{ user.email }}</p>
+      <p><strong>Role:</strong> {{ user.role }}</p>
+    </div>
+
+    <div class="details-card">
+      <h3>Work Information</h3>
+      <p><strong>Department:</strong> Engineering</p>
+      <p><strong>Status:</strong> Active</p>
+    </div>
+
+  </div>
+
+</div> -->
+
 <div class="profile-page">
+
   <div class="page-header">
     <h2>My Profile</h2>
     <p>Employee information and work details</p>
   </div>
 
-  <div class="profile-grid">
+  <!-- Loading -->
+  <div *ngIf="loading">
+    Loading profile...
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="!loading && errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Profile Content -->
+  <div *ngIf="!loading && user" class="profile-grid">
+
+    <!-- MAIN CARD -->
     <div class="profile-card main-card">
       <div class="avatar-section">
+
         <div class="avatar">
-          {{ employee.username?.charAt(0) || 'U' }}
+          {{ (user.username || user.email || 'U').charAt(0).toUpperCase() }}
         </div>
+
         <div>
-          <h3>{{ employee.username }}</h3>
-          <p>{{ employee.role }}</p>
-          <span class="badge">HRMS User</span>
+          <h3>{{ user.username || 'User' }}</h3>
+          <p>{{ user.email }}</p>
+          <span class="badge">{{ user.role }}</span>
         </div>
+
       </div>
     </div>
 
+    <!-- BASIC DETAILS -->
     <div class="profile-card">
       <h3>Basic Details</h3>
 
       <div class="detail-row">
         <span>User ID</span>
-        <strong>{{ employee.id }}</strong>
+        <strong>{{ user.id }}</strong>
       </div>
 
       <div class="detail-row">
         <span>Email</span>
-        <strong>{{ employee.email }}</strong>
+        <strong>{{ user.email }}</strong>
       </div>
 
       <div class="detail-row">
         <span>Role</span>
-        <strong>{{ employee.role }}</strong>
+        <strong>{{ user.role }}</strong>
       </div>
     </div>
 
+    <!-- WORK INFO -->
     <div class="profile-card">
       <h3>Work Information</h3>
 
@@ -46,14 +102,11 @@
       </div>
 
       <div class="detail-row">
-        <span>System</span>
-        <strong>HRMS</strong>
-      </div>
-
-      <div class="detail-row">
         <span>Status</span>
         <strong>Active</strong>
       </div>
     </div>
+
   </div>
+
 </div>

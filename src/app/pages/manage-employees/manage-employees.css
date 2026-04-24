@@ -1,0 +1,64 @@
+/* Container */
+.container {
+  padding: 20px;
+}
+
+/* Title */
+.title {
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+/* Table */
+.employee-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Header */
+.employee-table thead {
+  background: linear-gradient(to right, #4facfe, #00f2fe);
+  color: white;
+}
+
+.employee-table th {
+  padding: 12px;
+  text-align: left;
+  font-size: 14px;
+}
+
+/* Rows */
+.employee-table td {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+}
+
+.employee-table tr:hover {
+  background-color: #f5f7fa;
+}
+
+/* Role badges */
+.role-badge {
+  padding: 5px 12px;
+  border-radius: 15px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* Admin */
+.role-badge.admin {
+  background: #d1ecf1;
+  color: #0c5460;
+}
+
+/* Employee */
+.role-badge.employee {
+  background: #e2e3e5;
+  color: #383d41;
+}

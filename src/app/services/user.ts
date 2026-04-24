@@ -51,7 +51,7 @@ export class UserService {
   }
  
   getUserById(id: number): Observable<UserResponse> {
-    return this.http.get<UserResponse>(`${this.userBaseUrl}/users/${id}`);
+    return this.http.get<UserResponse>(`${this.userBaseUrl}/${id}`);
   }
 
   getAllEmployees(): Observable<UserResponse[]> {

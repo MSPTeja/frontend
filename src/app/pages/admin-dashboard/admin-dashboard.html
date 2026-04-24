@@ -1,43 +1,47 @@
-<!-- <div style="padding: 24px; color: black;">
-  <h1>Admin Dashboard</h1>
-
-  <div class="cards" style="display:grid;grid-template-columns:repeat(2,minmax(180px,1fr));gap:16px;margin-top:20px;">
-    <div class="card">Employees: {{ summary.totalEmployees }}</div>
-    <div class="card">Admins: {{ summary.totalAdmins }}</div>
-    <div class="card">Pending Leaves: {{ summary.pendingLeaves }}</div>
-    <div class="card">Approved Leaves: {{ summary.approvedLeaves }}</div>
-    <div class="card">Rejected Leaves: {{ summary.rejectedLeaves }}</div>
-  </div>
-
-  <p style="margin-top:20px;"><a routerLink="/admin/manage-leaves">Go to Manage Leaves</a></p>
-</div> -->
 <div class="admin-dashboard">
+
   <h2>Admin Dashboard</h2>
 
-  <div class="cards">
+  <div *ngIf="loading">
+    Loading dashboard...
+  </div>
+
+  <div *ngIf="!loading && errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <div class="cards" *ngIf="!loading && !errorMessage">
+
     <div class="card">
-      <h3>Total Leaves</h3>
-      <p>{{ totalLeaves }}</p>
+      <p>Total Employees</p>
+      <h3>{{ summary.totalEmployees }}</h3>
     </div>
 
     <div class="card">
-      <h3>Pending Leaves</h3>
-      <p>{{ pendingLeaves }}</p>
+      <p>Total Admins</p>
+      <h3>{{ summary.totalAdmins }}</h3>
     </div>
 
     <div class="card">
-      <h3>Approved Leaves</h3>
-      <p>{{ approvedLeaves }}</p>
+      <p>Pending Leaves</p>
+      <h3>{{ summary.pendingLeaves }}</h3>
     </div>
 
     <div class="card">
-      <h3>Rejected Leaves</h3>
-      <p>{{ rejectedLeaves }}</p>
+      <p>Approved Leaves</p>
+      <h3>{{ summary.approvedLeaves }}</h3>
     </div>
+
+    <div class="card">
+      <p>Rejected Leaves</p>
+      <h3>{{ summary.rejectedLeaves }}</h3>
+    </div>
+
   </div>
 
   <div class="actions">
-    <a routerLink="/admin/manage-leaves">Manage Leaves</a>
-    <a routerLink="/admin/employees">Manage Employees</a>
+    <button routerLink="/admin/manage-leaves">Manage Leaves</button>
+    <button routerLink="/admin/manage-employees">Manage Employees</button>
   </div>
+
 </div>

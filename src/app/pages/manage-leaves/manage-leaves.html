@@ -1,29 +1,185 @@
-<tbody>
-  <tr *ngFor="let leave of leaveRequests">
-    <td>{{ leave.employeeName }}</td>
-    <td>{{ leave.leaveType }}</td>
-    <td>
-      <span class="status"
-        [ngClass]="{
-          'pending': leave.status === 'PENDING',
-          'approved': leave.status === 'APPROVED',
-          'rejected': leave.status === 'REJECTED'
-        }">
-        {{ leave.status }}
-      </span>
-    </td>
-    <td>
-      <button class="approve-btn"
-              (click)="approve(leave)"
-              [disabled]="leave.status !== 'PENDING'">
-        Approve
-      </button>
+<!-- <!-- <div class="page">
+  <h2>Manage Leaves</h2>
 
-      <button class="reject-btn"
-              (click)="reject(leave)"
-              [disabled]="leave.status !== 'PENDING'">
-        Reject
-      </button>
-    </td>
-  </tr>
-</tbody>
+  <table class="leave-table">
+    <thead>
+      <tr>
+        <th>Employee</th>
+        <th>Type</th>
+        <th>From Date</th>
+        <th>To Date</th>
+        <th>Reason</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let leave of leaves">
+        <td>{{ leave.user?.username || leave.employeeName || 'Employee' }}</td>
+        <td>{{ leave.leaveType || leave.type }}</td>
+        <td>{{ leave.fromDate || leave.startDate || '-' }}</td>
+        <td>{{ leave.toDate || leave.endDate || '-' }}</td>
+        <td>{{ leave.reason }}</td>
+        <td>{{ leave.status }}</td>
+
+        <td>
+          <button *ngIf="leave.status === 'PENDING'" (click)="approveLeave(leave.id)">
+            Approve
+          </button>
+
+          <button *ngIf="leave.status === 'PENDING'" (click)="rejectLeave(leave.id)">
+            Reject
+          </button>
+
+          <span *ngIf="leave.status !== 'PENDING'">Completed</span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div> -->
+
+<!-- <div class="container">
+
+  <h2 class="title">Manage Leaves</h2>
+
+  <table class="leave-table">
+    <thead>
+      <tr>
+        <th>Employee</th>
+        <th>Type</th>
+        <th>From Date</th>
+        <th>To Date</th>
+        <th>Reason</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let leave of leaves">
+       <td>
+  {{ leave.user?.username || leave.user?.email || 'Employee' }}
+</td>
+
+<td>{{ leave.leaveType || '-' }}</td>
+
+<td>
+  {{ (leave.fromDate || leave.startDate || leave.leaveFrom) | date:'dd MMM yyyy' }}
+</td>
+
+<td>
+  {{ (leave.toDate || leave.endDate || leave.leaveTo) | date:'dd MMM yyyy' }}
+</td>
+
+<td>{{ leave.reason || '-' }}</td>
+
+        <td>
+          <span class="status-badge"
+            [ngClass]="{
+              'approved': leave.status === 'APPROVED',
+              'rejected': leave.status === 'REJECTED',
+              'pending': leave.status === 'PENDING'
+            }">
+            {{ leave.status }}
+          </span>
+        </td>
+
+        <td>
+          <button *ngIf="leave.status === 'PENDING'"
+            class="approve-btn"
+            (click)="approveLeave(leave.id)">
+            ✔
+          </button>
+
+          <button *ngIf="leave.status === 'PENDING'"
+            class="reject-btn"
+            (click)="rejectLeave(leave.id)">
+            ✖
+          </button>
+
+          <span *ngIf="leave.status !== 'PENDING'" class="done-text">
+            Done
+          </span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+</div> --> 
+
+<div class="container">
+
+  <h2 class="title">Manage Leaves</h2>
+
+  <div *ngIf="loading" class="info-text">
+    Loading leaves...
+  </div>
+
+  <div *ngIf="!loading && errorMessage" class="error-text">
+    {{ errorMessage }}
+  </div>
+
+  <table class="leave-table" *ngIf="!loading && !errorMessage">
+    <thead>
+      <tr>
+        <th>Employee</th>
+        <th>Leave Type</th>
+        <th>From Date</th>
+        <th>To Date</th>
+        <th>Reason</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let leave of leaves">
+        <td>{{ getEmployeeName(leave) }}</td>
+        <td>{{ leave.leaveType || leave.type }}</td>
+        <td>{{ getFromDate(leave) | date:'dd MMM yyyy' }}</td>
+        <td>{{ getToDate(leave) | date:'dd MMM yyyy' }}</td>
+        <td>{{ leave.reason }}</td>
+
+        <td>
+          <span
+            class="status-badge"
+            [ngClass]="{
+              'approved': leave.status === 'APPROVED',
+              'pending': leave.status === 'PENDING',
+              'rejected': leave.status === 'REJECTED'
+            }">
+            {{ leave.status }}
+          </span>
+        </td>
+
+        <td>
+          <button
+            *ngIf="leave.status === 'PENDING'"
+            class="approve-btn"
+            (click)="approveLeave(leave.id)">
+            Approve
+          </button>
+
+          <button
+            *ngIf="leave.status === 'PENDING'"
+            class="reject-btn"
+            (click)="rejectLeave(leave.id)">
+            Reject
+          </button>
+
+          <span *ngIf="leave.status !== 'PENDING'" class="done-text">
+            Completed
+          </span>
+        </td>
+      </tr>
+
+      <tr *ngIf="leaves.length === 0">
+        <td colspan="7" class="empty-text">
+          No leaves found.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
